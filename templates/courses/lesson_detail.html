@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="animate-fade">
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'course_detail' lesson.course.pk %}"
+            style="color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+            &larr; Back to {{ lesson.course.title }}
+        </a>
+        <h1 style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">{{ lesson.title }}</h1>
+        <p style="color: var(--text-muted); font-size: 1rem;">Lesson in <strong>{{ lesson.course.title }}</strong></p>
+    </div>
+
+    <div
+        style="background: white; padding: 2.5rem; border-radius: var(--radius); border: 1px solid #e2e8f0; margin-bottom: 2.5rem; line-height: 1.8; font-size: 1.1rem; color: #334155;">
+        {{ lesson.content|linebreaks }}
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        {% if prev_lesson %}
+        <a href="{% url 'lesson_detail' prev_lesson.pk %}" class="btn btn-outline">
+            &larr; Previous Lesson
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if next_lesson %}
+        <a href="{% url 'lesson_detail' next_lesson.pk %}" class="btn btn-primary">
+            Next Lesson &rarr;
+        </a>
+        {% else %}
+        <a href="{% url 'course_detail' lesson.course.pk %}" class="btn btn-outline"
+            style="background: #eff6ff; border-color: #bfdbfe; color: #1e40af;">
+            ✓ Course Completed
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

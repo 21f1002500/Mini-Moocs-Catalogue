@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}All Courses{% endblock %}
+
+{% block content %}
+<section class="hero animate-fade">
+    <h1>Learn Without Limits</h1>
+    <p>Explore our catalog of bite-sized courses designed to help you master new skills quickly.</p>
+</section>
+
+<div class="card-grid animate-fade">
+    {% for course in courses %}
+    <div class="card">
+        <h2 class="card-title">{{ course.title }}</h2>
+        <p class="card-desc">{{ course.short_description }}</p>
+        <a href="{% url 'course_detail' course.pk %}" class="btn btn-primary">View Course</a>
+    </div>
+    {% empty %}
+    <p style="grid-column: 1/-1; text-align: center; padding: 2rem;">No courses available yet. Check back soon!</p>
+    {% endfor %}
+</div>
+{% endblock %}

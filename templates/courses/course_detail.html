@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="animate-fade">
+    <div style="margin-bottom: 2rem;">
+        <a href="{% url 'course_list' %}"
+            style="color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+            &larr; Back to Catalog
+        </a>
+        <h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">{{ course.title }}</h1>
+        <p style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; max-width: 800px;">
+            {{ course.long_description }}
+        </p>
+    </div>
+
+    <div
+        style="background: white; padding: 2rem; border-radius: var(--radius); border: 1px solid #e2e8f0; margin-bottom: 3rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 700;">Course Lessons</h2>
+
+            {% if user.is_authenticated %}
+            {% if is_enrolled %}
+            <span
+                style="background: #dcfce7; color: #166534; padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.875rem;">
+                You are enrolled
+            </span>
+            {% else %}
+            <form action="{% url 'enroll' course.pk %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Enroll Now</button>
+            </form>
+            {% endif %}
+            {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary">Login to Enroll</a>
+            {% endif %}
+        </div>
+
+        <div style="display: grid; gap: 1rem;">
+            {% for lesson in course.lessons.all %}
+            <div
+                style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem; border: 1px solid #f1f5f9; border-radius: 8px; transition: var(--transition); background: {% if lesson.pk in viewed_lesson_ids %}#f8fafc{% else %}white{% endif %};">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span
+                        style="width: 32px; height: 32px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.875rem; font-weight: 600;">
+                        {{ forloop.counter }}
+                    </span>
+                    <div>
+                        <h3 style="font-size: 1.1rem; font-weight: 600;">{{ lesson.title }}</h3>
+                        {% if lesson.pk in viewed_lesson_ids %}
+                        <span style="font-size: 0.75rem; color: #166534; font-weight: 500;">✓ Viewed</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if is_enrolled %}
+                <a href="{% url 'lesson_detail' lesson.pk %}" class="btn btn-outline"
+                    style="padding: 0.4rem 0.8rem; font-size: 0.875rem;">
+                    Watch Lesson
+                </a>
+                {% else %}
+                <span style="color: var(--text-muted); font-size: 0.875rem; font-style: italic;">Enroll to watch</span>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="color: var(--text-muted); text-align: center; padding: 1rem;">No lessons added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
